@@ -70,6 +70,12 @@ class EndpointFileTest(unittest.TestCase):
             )
             self.assertEqual(read_endpoints(path), ["http://a:8545", "http://b:8545"])
 
+    def test_comment_only_file_yields_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "endpoints.txt"
+            path.write_text("# nothing here\n\n   \n", encoding="utf-8")
+            self.assertEqual(read_endpoints(path), [])
+
 
 class StoreTest(unittest.TestCase):
     def test_summary_aggregates_per_endpoint(self):
